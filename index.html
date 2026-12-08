@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b1027">
+<title>Unmatched survey</title>
+<meta name="description" content="A 4-minute swipe survey on dating app fatigue. Anonymous, no login.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, honest; a research survey dressed as a dating app
+   IDEA: the respondent "dates" the questions; every question is a card on a swipe stack
+   PICTURE: a fanned stack of profile cards with a draining heart battery
+   COLOUR and TYPE: plum night ground, rose-coral accent, peach support, warm-paper cards; Fraunces + DM Sans
+   LAYOUT: one phone-width column; header, progress hearts, card stage, action buttons */
+:root{color-scheme:dark;--bg:#2b1027;--bg2:#3d1636;--card:#fff7f3;--ink:#2b1027;--soft:#7a5a6f;--line:#ecd9d6;--rose:#ff5a6e;--rose2:#ffd0d6;--peach:#ffb38a;--mint:#46c6a0;--paper:#fbeee9;--on:#fff4f1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#5a1d4b 0,var(--bg) 55%) fixed,var(--bg);color:var(--on);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);padding-top:max(14px,env(safe-area-inset-top));background:linear-gradient(var(--bg) 70%,transparent)}
+.logo{width:38px;height:38px;flex:none}
+.brand b{display:block;font:700 19px/1.1 Fraunces,serif}
+.brand span{font-size:13px;color:#e3c1cf}
+.undo{margin-left:auto;background:none;border:1px solid #6e3a62;color:#f3d6df;border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
+.undo[hidden]{display:none}
+.prog{height:6px;margin:0 max(4vw,16px);border-radius:9px;background:#4a1d42;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--peach),var(--rose));border-radius:9px;transition:width .35s}
+main{max-width:520px;margin:0 auto;padding:18px 16px max(28px,env(safe-area-inset-bottom))}
+</style>
+<header class="top">
+  <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="24" height="30" rx="6" fill="#ffb38a" transform="rotate(-10 15 21)"/><rect x="11" y="4" width="24" height="30" rx="6" fill="#fff7f3"/><path d="M23 26c-5-3.4-7.5-6-7.5-8.6a3.6 3.6 0 0 1 7.5-1.3 3.6 3.6 0 0 1 7.5 1.3c0 2.6-2.5 5.2-7.5 8.6z" fill="#ff5a6e"/></svg>
+  <div class="brand"><b>Unmatched</b><span>a survey on dating app fatigue</span></div>
+  <button class="undo" id="undo" hidden aria-label="Go back one card">Undo</button>
+</header>
+<div class="prog" role="progressbar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+
+<style>
+.stage{position:relative;min-height:540px;perspective:900px}
+.card{position:relative;background:var(--card);color:var(--ink);border-radius:26px;padding:26px 22px 22px;box-shadow:0 1px 0 #fff inset,0 24px 50px -18px #0009,0 8px 0 -2px #f3dcd6,0 16px 0 -6px #e9c9c2;touch-action:pan-y;user-select:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.card.in{animation:rise .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(26px) scale(.96);opacity:0}}
+.kick{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;color:#b2385a;background:var(--rose2);border-radius:99px;padding:4px 12px;margin-bottom:14px}
+.card h2{font-size:clamp(24px,6.4vw,30px);margin-bottom:10px}
+.card p{margin:0 0 12px;color:var(--soft)}
+.stamp{position:absolute;top:22px;font:700 22px Fraunces,serif;padding:2px 12px;border:3px solid;border-radius:10px;opacity:0;pointer-events:none}
+.stamp.yes{left:20px;color:var(--mint);transform:rotate(-12deg)}
+.stamp.no{right:20px;color:var(--rose);transform:rotate(12deg)}
+.acts{display:flex;justify-content:center;gap:26px;margin-top:22px}
+.round{width:68px;height:68px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--card);box-shadow:0 10px 24px -8px #000a;transition:transform .15s}
+.round:active{transform:scale(.92)}
+.round svg{width:30px;height:30px}
+.hint{text-align:center;font-size:13px;color:#d9b6c5;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:11px 16px;min-height:46px;font-size:15px;text-align:left}
+.chip:hover{border-color:var(--peach)}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.chips.col{flex-direction:column}
+.chips.col .chip{border-radius:16px}
+.meter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px}
+.meter button{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:16px;min-height:40px}
+.meter button:nth-child(-n+3){border-color:#ffc6cf}
+.meter button:nth-child(n+5){border-color:#bfe8da}
+.meter button:hover{background:var(--paper)}
+.meter button[aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:8px}
+.say{min-height:22px;text-align:center;font-weight:700;color:#b2385a;margin-top:10px}
+.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:16px}
+.nps button{border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;min-height:44px;padding:0;font-size:14px}
+.nps button[aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.next{display:block;width:100%;margin-top:20px;border:0;border-radius:16px;background:var(--rose);color:#fff;font-weight:700;font-size:17px;min-height:54px}
+.next:disabled{background:#e9b9c2;cursor:not-allowed}
+textarea{width:100%;min-height:110px;border-radius:16px;border:1.5px solid var(--line);padding:12px 14px;font:16px/1.45 "DM Sans",sans-serif;color:var(--ink);background:#fff;resize:vertical}
+</style>
+<main>
+  <div class="stage" id="stage" aria-live="polite"></div>
+</main>
+
+<style>
+.intro h1{font-size:clamp(34px,9vw,46px);margin:4px 0 12px}
+.intro h1 em{color:var(--rose);font-style:italic}
+.pic{display:block;width:100%;max-width:330px;margin:4px auto 10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.facts span{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--soft);background:#fff}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:14px;font-size:14px;color:#5b3d52;cursor:pointer}
+.consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--rose)}
+.spark{border-radius:20px;overflow:hidden;border:1px solid var(--line);margin:6px 0 4px}
+.spark .ph{height:150px;background:linear-gradient(140deg,#ff8a7a,#ff5a6e 45%,#7d2a6b);position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.spark .ph b{font:700 30px Fraunces,serif}
+.spark .ph svg{position:absolute;right:14px;top:14px;width:54px;height:54px;opacity:.9}
+.spark .bd{padding:14px 16px;font-size:15px;color:#4d3346}
+.badge{margin-top:12px;border-radius:16px;padding:12px 14px;background:linear-gradient(120deg,#fff1e6,#ffe1e6);border:2px solid var(--peach);color:#5b2a45;font-size:14.5px;animation:glow 2s ease-in-out infinite alternate}
+.badge b{display:block;font:700 17px Fraunces,serif;color:#b2385a;margin-bottom:2px}
+@keyframes glow{to{box-shadow:0 0 0 6px #ffb38a44}}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:#28775f;background:#d9f3ea;border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.batt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0}
+.batt div{background:var(--paper);border-radius:18px;padding:14px;text-align:center}
+.batt svg{width:100%;max-width:110px;height:auto}
+.batt b{display:block;font:700 26px Fraunces,serif;color:var(--ink)}
+.batt small{font-size:13px;color:var(--soft)}
+.liked{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.liked span{font-size:13px;background:var(--rose2);color:#8c2546;border-radius:99px;padding:5px 11px}
+.note{font-size:13px;color:#d9b6c5;text-align:center;margin-top:14px}
+</style>
+
+<script>
+{
+/* ===== CONFIG: paste your Google Apps Script web app URL here (see README) ===== */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyW31toibdcYiK_k4bX6EIZPOiVrxqe2_plsOUEotSkMu-nlDxxt166d--Isjbz1gK_Dw/exec';
+/* The B-version feature. Change these three lines to test a different feature. */
+const FEATURE = {name:'Daily Five', text:'Every day you get 5 verified profiles whose stated intent matches yours. No endless swiping. Chats close after 72 hours unless you both reply.', check:'The app I just saw limits how many profiles I see each day'};
+
+const L7 = ['Strongly disagree','Disagree','Slightly disagree','Neutral','Slightly agree','Agree','Strongly agree'];
+const FEATURES = [
+  ['FT1','Women message first','Only women can send the first message in a match.','Fixes: safety and unwanted messages'],
+  ['FT2','Verified profiles','Every profile passes a government ID check and a live selfie.','Fixes: fake profiles'],
+  ['FT3','Intent tags','You only see people who want what you want: serious, casual, marriage or friends first.','Fixes: mismatched intentions'],
+  ['FT4','Daily Five','Five curated profiles a day instead of an endless feed.','Fixes: choice overload'],
+  ['FT5','Chat timer','A chat closes after 72 hours unless both people reply.','Fixes: ghosting'],
+  ['FT6','Smart openers','First messages start from a prompt or a voice note, not "hi".','Fixes: dead small talk'],
+  ['FT7','Video call first','A quick in-app video call before you meet in person.','Fixes: catfishing worries'],
+  ['FT8','Safe date spots','Suggested public venues, and live location shared with a friend.','Fixes: nowhere safe to meet'],
+  ['FT9','Discreet mode','Your profile is hidden from your phone contacts and family.','Fixes: hiding app use'],
+  ['FT10','Group meetups','Small events and group plans with your matches.','Fixes: the pull to meet offline']
+];
+const R = {id: Math.random().toString(36).slice(2,10), status:'started', device: /Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop'};
+const t0 = Date.now();
+let group = null;
+const deck = FEATURES.map(f=>f[0]).sort(()=>Math.random()-.5);
+R.deck_order = deck.join(' ');
+
+const S = [
+  {t:'intro'},
+  {t:'swipe',k:'S2',kick:'Quick check',q:'Are you aged 21 to 32, and not married or engaged?',stop:0},
+  {t:'swipe',k:'S3',kick:'Quick check',q:'Have you used a dating app in the last 36 months?',p:'Including if you are on a break now, or have quit.',stop:0},
+  {t:'chips',k:'D1',kick:'About you',q:'You are a…',o:['Man','Woman','Non-binary','Prefer not to say']},
+  {t:'chips',k:'D2',kick:'About you',q:'Which city have you lived in most in the last 3 years?',o:[['Delhi NCR, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad, Pune or Ahmedabad','Tier 1'],['Another city','Tier 2']],col:1},
+  {t:'chips',k:'D3',kick:'About you',q:'Your dating app status right now',o:['Active','On a break','Quit']},
+  {t:'chips',k:'D4',kick:'About you',q:'Did you fill our first dating app survey?',o:['Yes','No','Not sure']},
+  {t:'lik',k:'PRE1',kick:'How you feel now',q:'Using dating apps leaves me emotionally drained'},
+  {t:'lik',k:'PRE2',kick:'How you feel now',q:'I expect most app matches to fizzle out before they go anywhere'},
+  {t:'lik',k:'CHK',kick:'How you feel now',q:'To show you are reading, tap 2 (Disagree) on this card'},
+  {t:'lik',k:'PRE3',kick:'How you feel now',q:"I doubt dating apps will get me what I'm looking for"},
+  {t:'lik',k:'PRE4',kick:'How you feel now',q:"With so many profiles, it's hard to commit to getting to know one person"},
+  {t:'spark'},
+  {t:'swipe',k:'MC',kick:'About Spark',q:FEATURE.check},
+  {t:'lik',k:'POST1',kick:'Life on Spark',q:'Using Spark would leave me emotionally drained'},
+  {t:'lik',k:'POST2',kick:'Life on Spark',q:"I'd expect most Spark matches to fizzle out"},
+  {t:'lik',k:'POST3',kick:'Life on Spark',q:"I doubt Spark would get me what I'm looking for"},
+  {t:'lik',k:'POST4',kick:'Life on Spark',q:'On Spark, it would be hard to commit to getting to know one person'},
+  {t:'lik',k:'INT1',kick:'Life on Spark',q:'I would download Spark if it launched'},
+  {t:'lik',k:'INT2',kick:'Life on Spark',q:"I'd use Spark instead of the app I use now, or used last"},
+  {t:'lik',k:'INT3',kick:"Life on Spark",q:"I'd keep using Spark for at least three months"},
+  {t:'chips',k:'WTP',kick:'Life on Spark',q:'What would you pay for Spark each month?',o:['Rs 0','Up to Rs 299','Rs 300 to 799','Rs 800 or more']},
+  {t:'nps',k:'NPS',kick:'Life on Spark',q:'How likely are you to recommend Spark to a friend?'},
+  ...deck.map((id,i)=>({t:'feat',k:id,i})),
+  {t:'top',k:'TOP'},
+  {t:'text',k:'OPEN'},
+  {t:'end'}
+];
+
+const $ = s=>document.querySelector(s);
+const stage = $('#stage'), bar = $('#bar'), undoBtn = $('#undo');
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pos = 0; const hist = [];
+const heartIc = '<svg viewBox="0 0 24 24"><path d="M12 21C5 16.4 2 13 2 9.2A5 5 0 0 1 12 6.4 5 5 0 0 1 22 9.2C22 13 19 16.4 12 21z" fill="#46c6a0"/></svg>';
+const crossIc = '<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#ff5a6e" stroke-width="3.2" stroke-linecap="round"/></svg>';
+
+function go(n, dir){
+  const c = stage.firstElementChild;
+  if (c && dir){ const m={r:'translateX(130%) rotate(16deg)',l:'translateX(-130%) rotate(-16deg)',u:'translateY(-120%)'}; c.style.transform=m[dir]; c.style.opacity='0'; setTimeout(()=>show(n),260); }
+  else show(n);
+}
+function next(dir){ hist.push(pos); go(pos+1, dir); }
+undoBtn.onclick = ()=>{ if(!hist.length) return; let p = hist.pop(); go(p); };
+
+function show(n){
+  pos = n; const s = S[n];
+  bar.style.width = Math.round(n/(S.length-1)*100)+'%';
+  bar.parentElement.setAttribute('aria-valuenow', Math.round(n/(S.length-1)*100));
+  undoBtn.hidden = !hist.length || s.t==='end' || s.t==='exit';
+  const c = document.createElement('section'); c.className='card in';
+  c.innerHTML = VIEW[s.t](s);
+  stage.replaceChildren(c);
+  BIND[s.t] && BIND[s.t](c,s);
+  const f = c.querySelector('h1,h2'); if (f){ f.tabIndex=-1; f.focus({preventScroll:true}); }
+  window.scrollTo({top:0});
+}
+
+const VIEW = {
+  intro:()=>`<div class="intro"><span class="kick">A 4-minute survey</span>
+    <h1>Swipe left on <em>burnout.</em></h1>
+    <svg class="pic" viewBox="0 0 330 200" aria-hidden="true">
+      <rect x="40" y="34" width="120" height="156" rx="18" fill="#ffb38a" transform="rotate(-14 100 112)"/>
+      <rect x="170" y="34" width="120" height="156" rx="18" fill="#ffd0d6" transform="rotate(12 230 112)"/>
+      <rect x="105" y="14" width="120" height="172" rx="18" fill="#fff" stroke="#ecd9d6" stroke-width="2"/>
+      <rect x="117" y="26" width="96" height="92" rx="12" fill="#ff5a6e"/>
+      <path d="M165 98c-14-9.6-21-17-21-24.4a10.3 10.3 0 0 1 21-3.6 10.3 10.3 0 0 1 21 3.6c0 7.4-7 14.8-21 24.4z" fill="#fff7f3"/>
+      <rect x="125" y="130" width="62" height="10" rx="5" fill="#ecd9d6"/><rect x="125" y="148" width="80" height="8" rx="4" fill="#f3e6e2"/>
+      <rect x="252" y="128" width="54" height="28" rx="7" fill="#2b1027" stroke="#fff" stroke-width="3"/><rect x="306" y="136" width="5" height="12" rx="2" fill="#fff"/><rect x="257" y="133" width="14" height="18" rx="3" fill="#ff5a6e"/>
+      <circle cx="58" cy="40" r="5" fill="#ff5a6e"/><circle cx="292" cy="26" r="3.5" fill="#ffb38a"/><circle cx="28" cy="150" r="3" fill="#ffd0d6"/>
+    </svg>
+    <p>Dating apps can be tiring. Tell us how you feel, meet a new app idea, and swipe on features you'd actually want. There are no right answers.</p>
+    <div class="facts"><span>About 4 minutes</span><span>Anonymous</span><span>No login</span></div>
+    <label class="consent"><input type="checkbox" id="ok"><span>I agree to take part. The survey is anonymous: no name, email or login is collected. Answers are used only for a student marketing research project at IIM Lucknow, reported in aggregate.</span></label>
+    <button class="next" id="go" disabled>Let's match →</button></div>`,
+  swipe:s=>`<span class="stamp yes">YES</span><span class="stamp no">NOPE</span><span class="kick">${esc(s.kick)}</span><h2>${esc(s.q)}</h2>${s.p?`<p>${esc(s.p)}</p>`:''}
+    <div class="acts"><button class="round" data-v="0" aria-label="No">${crossIc}</button><button class="round" data-v="1" aria-label="Yes">${heartIc}</button></div>
+    <div class="hint">Swipe right for yes, left for no</div>`,
+  chips:s=>`<span class="kick">${esc(s.kick)}</span><h2>${esc(s.q)}</h2><div class="chips ${s.col?'col':''}">${s.o.map(o=>{const [l,v]=Array.isArray(o)?o:[o,o];return `<button class="chip" data-v="${esc(v)}" aria-pressed="${R[s.k]===v}">${esc(l)}</button>`}).join('')}</div>`,
+  lik:s=>`<span class="kick">${esc(s.kick)}</span><h2>${esc(s.q)}</h2><p>How much do you agree?</p>
+    <div class="meter" role="group" aria-label="Agreement from 1 to 7">${L7.map((l,i)=>`<button aria-label="${i+1}, ${l}" aria-pressed="${R[s.k]===i+1}">${i+1}</button>`).join('')}</div>
+    <div class="ends"><span>Strongly disagree</span><span>Strongly agree</span></div><div class="say" id="say"></div>`,
+  spark:()=>`<span class="kick">Meet Spark</span><h2>Imagine this app launched tomorrow.</h2>
+    <div class="spark"><div class="ph"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff"/></svg><b>Spark</b></div>
+    <div class="bd">Spark is a new dating app. Swipe through people nearby, match when you both like each other, and chat in the app. Free to use, with an optional paid plan.
+    ${group==='B'?`<div class="badge"><b>New: ${esc(FEATURE.name)}</b>${esc(FEATURE.text)}</div>`:''}</div></div>
+    <button class="next" id="go" disabled>Read it… 5</button>`,
+  nps:s=>`<span class="kick">${esc(s.kick)}</span><h2>${esc(s.q)}</h2><div class="nps">${Array.from({length:11},(_,i)=>`<button aria-pressed="${R[s.k]===i}">${i}</button>`).join('')}</div><div class="ends"><span>Not at all likely</span><span>Extremely likely</span></div>`,
+  feat:s=>{const f=FEATURES.find(x=>x[0]===s.k);return `<span class="stamp yes">YES</span><span class="stamp no">NOPE</span><span class="kick">Would this make apps less tiring for you?</span><h2>${esc(f[1])}</h2><p>${esc(f[2])}</p><span class="tag">${esc(f[3])}</span>
+    <div class="acts"><button class="round" data-v="0" aria-label="No">${crossIc}</button><button class="round" data-v="1" aria-label="Yes">${heartIc}</button></div>
+    <div class="hint">${s.i+1} of ${FEATURES.length} · swipe right if you'd want it</div>`},
+  top:()=>{const liked=FEATURES.filter(f=>R[f[0]]===1); return `<span class="kick">Super like</span><h2>${liked.length?'Of the features you liked, which one would most keep you on an app?':'No features caught your eye. Fair enough!'}</h2>
+    ${liked.length?`<div class="chips col">${liked.map(f=>`<button class="chip" data-v="${f[0]}" aria-pressed="${R.TOP===f[0]}">${esc(f[1])}</button>`).join('')}</div>`:`<p>What would it take? You can tell us on the next card.</p><button class="next" id="go">Continue →</button>`}`},
+  text:()=>`<span class="kick">Last word</span><h2>One change that would make you reinstall a dating app?</h2><p>Optional. A few words is plenty.</p>
+    <textarea id="open" maxlength="500" placeholder="Type here…">${esc(R.OPEN||'')}</textarea><button class="next" id="go">Send my answers →</button>`,
+  end:()=>{const pre=avg('PRE'),post=avg('POST'),liked=FEATURES.filter(f=>R[f[0]]===1);
+    return `<span class="kick">It's a match!</span><h2>Thank you. Here's your social battery.</h2><p>Based on your fatigue answers (higher charge means less drained).</p>
+    <div class="batt"><div>${batt(pre)}<b>${charge(pre)}%</b><small>Dating apps now</small></div><div>${batt(post)}<b>${charge(post)}%</b><small>On Spark</small></div></div>
+    ${liked.length?`<p>Features you swiped right on:</p><div class="liked">${liked.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>`:''}
+    <button class="next" id="share">Share the survey with a friend</button><div class="say" id="say"></div>`},
+  exit:()=>`<span class="kick">Thanks!</span><h2>This survey isn't for you, but we appreciate you stopping by.</h2><p>It's for unmarried 21 to 32 year-olds who have used a dating app in the last three years. You can close this page.</p>`
+};
+
+const avg = p=>{const v=[1,2,3,4].map(i=>R[p+i]).filter(x=>x); return v.length? v.reduce((a,b)=>a+b,0)/v.length : 4;};
+const charge = m=>Math.round((7-m)/6*100);
+function batt(m){const w=Math.max(4,Math.round(charge(m)/100*72)), col=charge(m)>60?'#46c6a0':charge(m)>30?'#ffb38a':'#ff5a6e';
+  return `<svg viewBox="0 0 100 50" aria-hidden="true"><rect x="4" y="6" width="84" height="38" rx="9" fill="#fff" stroke="#2b1027" stroke-width="3"/><rect x="89" y="18" width="7" height="14" rx="3" fill="#2b1027"/><rect x="10" y="12" width="${w}" height="26" rx="5" fill="${col}"/></svg>`;}
+
+function drag(c, done){
+  let x0=null, dx=0; const y=c.querySelector('.stamp.yes'), n=c.querySelector('.stamp.no');
+  c.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; x0=e.clientX; c.setPointerCapture(e.pointerId); c.style.transition='none'; });
+  c.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0; c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`; y.style.opacity=Math.max(0,dx/110); n.style.opacity=Math.max(0,-dx/110); });
+  const end=()=>{ if(x0===null) return; x0=null; c.style.transition=''; if(Math.abs(dx)>100) done(dx>0?1:0); else { c.style.transform=''; y.style.opacity=n.style.opacity=0; } dx=0; };
+  c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end);
+  c.querySelectorAll('.round').forEach(b=>b.onclick=()=>done(+b.dataset.v));
+}
+document.addEventListener('keydown',e=>{ const c=stage.firstElementChild; if(!c) return; const r=c.querySelector('.round[data-v="1"]'), l=c.querySelector('.round[data-v="0"]'); if(e.key==='ArrowRight'&&r) r.click(); if(e.key==='ArrowLeft'&&l) l.click(); });
+
+const BIND = {
+  intro:c=>{const ok=c.querySelector('#ok'), b=c.querySelector('#go'); ok.onchange=()=>b.disabled=!ok.checked; b.onclick=()=>{R.S1='Agree'; next('u');};},
+  swipe:(c,s)=>drag(c,v=>{ R[s.k]=v?'Yes':'No'; if(s.stop===v){ R.status='screened_out'; send(); c.style.transform='translateX(-130%) rotate(-16deg)'; c.style.opacity='0'; showExit(); return; } next(v?'r':'l'); }),
+  chips:(c,s)=>c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ R[s.k]=b.dataset.v; b.setAttribute('aria-pressed','true'); setTimeout(()=>next('r'),180); }),
+  lik:(c,s)=>c.querySelectorAll('.meter button').forEach((b,i)=>b.onclick=()=>{ R[s.k]=i+1; c.querySelectorAll('.meter button').forEach(x=>x.setAttribute('aria-pressed',x===b)); c.querySelector('#say').textContent=L7[i]; setTimeout(()=>next(i>3?'r':i<3?'l':'u'),330); }),
+  spark:c=>{const b=c.querySelector('#go'); let k=5; const t=setInterval(()=>{ k--; if(k>0) b.textContent=`Read it… ${k}`; else { clearInterval(t); b.disabled=false; b.textContent='Continue →'; } },1000); b.onclick=()=>next('u');},
+  nps:(c,s)=>c.querySelectorAll('.nps button').forEach((b,i)=>b.onclick=()=>{ R[s.k]=i; b.setAttribute('aria-pressed','true'); setTimeout(()=>next(i>=7?'r':'l'),220); }),
+  feat:(c,s)=>drag(c,v=>{ R[s.k]=v; next(v?'r':'l'); }),
+  top:c=>{ c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ R.TOP=b.dataset.v; b.setAttribute('aria-pressed','true'); setTimeout(()=>next('u'),220); }); const g=c.querySelector('#go'); if(g) g.onclick=()=>{R.TOP='';next('u');}; },
+  text:c=>{ const g=c.querySelector('#go'); g.onclick=()=>{ R.OPEN=c.querySelector('#open').value.trim(); R.status='complete'; g.disabled=true; g.textContent='Sending…'; send().finally(()=>next('r')); }; },
+  end:c=>{ c.querySelector('#share').onclick=async()=>{ const u=location.href.split('#')[0], say=c.querySelector('#say'); try{ if(navigator.share){ await navigator.share({title:'Unmatched',text:'A 4-minute swipe survey on dating app fatigue',url:u}); } else { await navigator.clipboard.writeText(u); say.textContent='Link copied'; } }catch(e){ say.textContent=u; } }; }
+};
+function showExit(){ const c=document.createElement('section'); c.className='card in'; c.innerHTML=VIEW.exit(); setTimeout(()=>{stage.replaceChildren(c); undoBtn.hidden=true; bar.style.width='100%';},280); }
+
+function send(){
+  R.group=group; R.duration_s=Math.round((Date.now()-t0)/1000); R.submitted_at=new Date().toISOString();
+  if (R.status==='complete'){ const pre=avg('PRE'),post=avg('POST'); R.FAT_PRE=+pre.toFixed(3); R.FAT_POST=+post.toFixed(3); R.CHANGE=+(post-pre).toFixed(3); R.INTENT=+(((R.INT1||0)+(R.INT2||0)+(R.INT3||0))/3).toFixed(3); }
+  if (!ENDPOINT){ console.log('Preview mode, response not sent:', JSON.stringify(R)); return Promise.resolve(); }
+  return fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(R)}).catch(()=>{});
+}
+
+async function assign(){
+  group = Math.random()<.5?'A':'B';
+  if (!ENDPOINT) return;
+  try{ const ctl=new AbortController(); setTimeout(()=>ctl.abort(),3500);
+    const r=await fetch(ENDPOINT+'?action=assign',{signal:ctl.signal}); const j=await r.json(); if(j.group==='A'||j.group==='B') group=j.group; }catch(e){}
+}
+const qs=new URLSearchParams(location.search).get('group'); // ?group=A or ?group=B for testing
+assign().then(()=>{ if(qs==='A'||qs==='B') group=qs; });
+show(0);
+}
+</script>
+</body>
+</html>
